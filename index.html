@@ -15,58 +15,45 @@
 
 body {
     min-height: 100vh;
-    font-family: Georgia, serif;
     color: white;
     text-align: center;
+    font-family: Georgia, serif;
     overflow-x: hidden;
-
     background:
-        radial-gradient(ellipse at 50% 15%,
-        #673b83 0%, transparent 45%),
-        linear-gradient(160deg,
-        #10051f, #390d39, #17051d);
+      radial-gradient(ellipse at top, #69345f, transparent 55%),
+      linear-gradient(160deg, #10051f, #390d39, #17051d);
 }
-
-/* Starry background */
 
 .stars {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
     background-image:
       radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
       radial-gradient(2px 2px at 80% 20%, white 99%, transparent),
       radial-gradient(1px 1px at 50% 60%, white 99%, transparent),
-      radial-gradient(2px 2px at 70% 80%, white 99%, transparent),
-      radial-gradient(1px 1px at 30% 90%, white 99%, transparent),
-      radial-gradient(2px 2px at 90% 50%, white 99%, transparent);
-
-    background-size: 250px 250px;
+      radial-gradient(2px 2px at 70% 80%, white 99%, transparent);
+    background-size: 220px 220px;
     animation: twinkle 4s infinite alternate;
+    z-index: 0;
 }
 
 @keyframes twinkle {
-    from { opacity: 0.35; }
+    from { opacity: .3; }
     to { opacity: 1; }
 }
 
-/* Moon */
-
 .moon {
     position: fixed;
-    top: 55px;
-    right: 35px;
-    width: 75px;
-    height: 75px;
+    top: 35px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
     border-radius: 50%;
     background: #fff0ce;
-    box-shadow: 0 0 30px #fff0ce,
-                0 0 70px #ffc8e4;
+    box-shadow: 0 0 30px #fff0ce, 0 0 70px #ffc8e4;
     z-index: 1;
 }
-
-/* Main layout */
 
 .container {
     min-height: 100vh;
@@ -74,61 +61,59 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding: 30px 22px;
+    padding: 30px 18px;
     position: relative;
     z-index: 2;
 }
 
 .card {
-    max-width: 600px;
+    max-width: 570px;
     width: 100%;
-    padding: 35px 23px;
+    padding: 30px 20px;
     border: 1px solid #ffb4d455;
     border-radius: 25px;
-    background: #ffffff0d;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 45px #e85c9b22;
+    background: #ffffff0e;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 45px #e85c9b30;
 }
 
 h1 {
-    font-size: clamp(32px, 8vw, 48px);
+    font-size: clamp(32px, 8vw, 46px);
     color: #ffb6d2;
     text-shadow: 0 0 20px #ff69a5;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 p {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.9;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 .heart {
-    font-size: 65px;
-    animation: heartbeat 1.2s infinite;
+    font-size: 60px;
+    animation: beat 1.2s infinite;
 }
 
-@keyframes heartbeat {
+@keyframes beat {
     50% { transform: scale(1.2); }
 }
 
 button {
-    background: linear-gradient(45deg,
-                #e83e83, #ff85b4);
+    background: linear-gradient(45deg, #e83e83, #ff85b4);
     color: white;
-    padding: 15px 30px;
+    padding: 14px 25px;
     border: none;
     border-radius: 35px;
-    font-size: 17px;
+    font-size: 16px;
     font-family: Georgia, serif;
     cursor: pointer;
-    box-shadow: 0 0 25px #ff70ad77;
-    margin-top: 15px;
-    transition: 0.3s;
+    box-shadow: 0 0 22px #ff70ad77;
+    margin: 12px 5px;
 }
 
-button:hover {
-    transform: scale(1.08);
+button:active {
+    transform: scale(.96);
 }
 
 .hidden {
@@ -136,13 +121,13 @@ button:hover {
 }
 
 .message {
-    animation: appear 1.5s ease;
+    animation: appear 1.3s ease;
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(35px);
+        transform: translateY(30px);
     }
     to {
         opacity: 1;
@@ -150,13 +135,78 @@ button:hover {
     }
 }
 
-/* Floating petals and hearts */
+/* Sanu's portrait */
+
+.photo-frame {
+    width: min(85%, 310px);
+    margin: 22px auto;
+    padding: 9px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ffd5e6, #e45b9a, #fff0c9);
+    box-shadow: 0 0 35px #ff8abb88;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px #ff8abb66; }
+    to { box-shadow: 0 0 40px #ff8abbcc; }
+}
+
+.photo-frame img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+}
+
+/* Song player */
+
+.music-box {
+    background: #ffffff12;
+    border: 1px solid #ffb4d466;
+    padding: 18px;
+    border-radius: 18px;
+    margin: 22px 0;
+}
+
+.music-box h3 {
+    color: #ffb6d2;
+    margin-bottom: 12px;
+}
+
+.youtube-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.youtube-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Birthday cake */
+
+.cake {
+    font-size: 95px;
+    margin: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cake:active {
+    transform: scale(1.2);
+}
+
+/* Floating hearts and petals */
 
 .floating {
     position: fixed;
     top: -40px;
-    z-index: 3;
     pointer-events: none;
+    z-index: 5;
     animation: fall linear forwards;
 }
 
@@ -169,7 +219,7 @@ button:hover {
 
 footer {
     color: #ffc2d9;
-    margin-top: 30px;
+    margin-top: 25px;
     font-size: 14px;
 }
 
@@ -177,6 +227,7 @@ footer {
     color: #ffd2e4;
     font-style: italic;
 }
+
 </style>
 </head>
 
@@ -185,7 +236,7 @@ footer {
 <div class="stars"></div>
 <div class="moon"></div>
 
-<!-- Welcome Screen -->
+<!-- FIRST SCREEN -->
 
 <section class="container" id="welcome">
 
@@ -197,7 +248,7 @@ footer {
 
         <p>
             Under a thousand stars,
-            there's one person who makes
+            there is one person who makes
             my entire world shine.
         </p>
 
@@ -205,7 +256,12 @@ footer {
             And that person is YOU. 🌹
         </p>
 
-        <button onclick="openSurprise()">
+        <p>
+            I have prepared something special
+            for you, my love.
+        </p>
+
+        <button onclick="openBirthday()">
             Open Your Surprise 💌
         </button>
 
@@ -213,7 +269,7 @@ footer {
 
 </section>
 
-<!-- Birthday Screen -->
+<!-- BIRTHDAY SCREEN -->
 
 <section class="container hidden" id="birthday">
 
@@ -222,6 +278,14 @@ footer {
         <div class="heart">🎂</div>
 
         <h1>Happy Birthday, Sanu!</h1>
+
+        <div class="photo-frame">
+            <img src="sanu.jpg" alt="My beautiful Sanu">
+        </div>
+
+        <p class="small">
+            The prettiest part of my world is you. ❤️
+        </p>
 
         <p>
             जन्मदिनको धेरै धेरै शुभकामना,
@@ -240,15 +304,66 @@ footer {
             blessings of my life.
         </p>
 
-        <button onclick="showNext()">
-            One More Surprise, Baby ❤️
+        <!-- SONG -->
+
+        <div class="music-box">
+
+            <h3>🎵 A song for you, Sanu</h3>
+
+            <p class="small">
+                Perfect - Ed Sheeran ❤️
+            </p>
+
+            <div class="youtube-player">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/2Vv-BfVoq4g?rel=0"
+                    title="Perfect by Ed Sheeran"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <p class="small">
+                Play our special song. 💗
+            </p>
+
+        </div>
+
+        <button onclick="showCake()">
+            A Birthday Cake For You 🎂
         </button>
 
     </div>
 
 </section>
 
-<!-- Final Love Letter -->
+<!-- CAKE SCREEN -->
+
+<section class="container hidden" id="cakeScreen">
+
+    <div class="card message">
+
+        <h1>Make a Wish, Sanu! ✨</h1>
+
+        <div class="cake" onclick="blowCandles()">
+            🎂
+        </div>
+
+        <p id="cakeMessage">
+            Close your eyes, make a wish
+            and tap your birthday cake! ❤️
+        </p>
+
+        <button onclick="showLetter()">
+            Read Your Secret Letter 💌
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FINAL LOVE LETTER -->
 
 <section class="container hidden" id="final">
 
@@ -257,6 +372,10 @@ footer {
         <div class="heart">🌹</div>
 
         <h1>To My Forever Sanu</h1>
+
+        <div class="photo-frame">
+            <img src="sanu.jpg" alt="My Sanu">
+        </div>
 
         <p>
             तिमी मेरो जीवनको एउटा सुन्दर
@@ -285,6 +404,10 @@ footer {
             I LOVE YOU, SANU! ❤️
         </h2>
 
+        <p class="small">
+            Happy Birthday, my beautiful girl.
+        </p>
+
         <footer>
             Made with endless love by your engineer. 💍
         </footer>
@@ -295,25 +418,36 @@ footer {
 
 <script>
 
-function openSurprise() {
+function hideAll() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("birthday").classList.add("hidden");
+    document.getElementById("cakeScreen").classList.add("hidden");
+    document.getElementById("final").classList.add("hidden");
+}
 
-    document.getElementById("welcome")
-        .classList.add("hidden");
-
-    document.getElementById("birthday")
-        .classList.remove("hidden");
-
+function openBirthday() {
+    hideAll();
+    document.getElementById("birthday").classList.remove("hidden");
     createMagic();
 }
 
-function showNext() {
+function showCake() {
+    hideAll();
+    document.getElementById("cakeScreen").classList.remove("hidden");
+    createMagic();
+}
 
-    document.getElementById("birthday")
-        .classList.add("hidden");
+function blowCandles() {
+    document.getElementById("cakeMessage").innerHTML =
+        "✨ Happy Birthday, Sanu! ✨<br><br>" +
+        "May all your beautiful wishes come true. ❤️<br>" +
+        "Sending you a thousand kisses! 😘";
+    createMagic();
+}
 
-    document.getElementById("final")
-        .classList.remove("hidden");
-
+function showLetter() {
+    hideAll();
+    document.getElementById("final").classList.remove("hidden");
     createMagic();
 }
 
@@ -321,7 +455,7 @@ function createMagic() {
 
     const symbols = ["❤️", "🌹", "💗", "✨", "🌸"];
 
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 35; i++) {
 
         let item = document.createElement("div");
 
@@ -336,7 +470,7 @@ function createMagic() {
             (4 + Math.random() * 5) + "s";
 
         item.style.animationDelay =
-            Math.random() * 3 + "s";
+            Math.random() * 2 + "s";
 
         item.style.fontSize =
             (15 + Math.random() * 20) + "px";
