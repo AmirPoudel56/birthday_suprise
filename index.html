@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sanu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 15%,
+        #673b83 0%, transparent 45%),
+        linear-gradient(160deg,
+        #10051f, #390d39, #17051d);
+}
+
+/* Starry background */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+      radial-gradient(2px 2px at 80% 20%, white 99%, transparent),
+      radial-gradient(1px 1px at 50% 60%, white 99%, transparent),
+      radial-gradient(2px 2px at 70% 80%, white 99%, transparent),
+      radial-gradient(1px 1px at 30% 90%, white 99%, transparent),
+      radial-gradient(2px 2px at 90% 50%, white 99%, transparent);
+
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+/* Moon */
+
+.moon {
+    position: fixed;
+    top: 55px;
+    right: 35px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #fff0ce;
+    box-shadow: 0 0 30px #fff0ce,
+                0 0 70px #ffc8e4;
+    z-index: 1;
+}
+
+/* Main layout */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    max-width: 600px;
+    width: 100%;
+    padding: 35px 23px;
+    border: 1px solid #ffb4d455;
+    border-radius: 25px;
+    background: #ffffff0d;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 45px #e85c9b22;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    color: #ffb6d2;
+    text-shadow: 0 0 20px #ff69a5;
+    margin: 20px 0;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+button {
+    background: linear-gradient(45deg,
+                #e83e83, #ff85b4);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 35px;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff70ad77;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.message {
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating petals and hearts */
+
+.floating {
+    position: fixed;
+    top: -40px;
+    z-index: 3;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    color: #ffc2d9;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.small {
+    color: #ffd2e4;
+    font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<!-- Welcome Screen -->
+
+<section class="container" id="welcome">
+
+    <div class="card">
+
+        <div class="heart">💗</div>
+
+        <h1>Hey, My Sanu!</h1>
+
+        <p>
+            Under a thousand stars,
+            there's one person who makes
+            my entire world shine.
+        </p>
+
+        <p class="small">
+            And that person is YOU. 🌹
+        </p>
+
+        <button onclick="openSurprise()">
+            Open Your Surprise 💌
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Birthday Screen -->
+
+<section class="container hidden" id="birthday">
+
+    <div class="card message">
+
+        <div class="heart">🎂</div>
+
+        <h1>Happy Birthday, Sanu!</h1>
+
+        <p>
+            जन्मदिनको धेरै धेरै शुभकामना,
+            मेरी प्यारी Sanu! ❤️
+        </p>
+
+        <p>
+            Today is not just another day.
+            It's the day someone incredibly
+            special came into this world.
+        </p>
+
+        <p>
+            You are my happiness, my favourite
+            smile, and one of the most beautiful
+            blessings of my life.
+        </p>
+
+        <button onclick="showNext()">
+            One More Surprise, Baby ❤️
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Final Love Letter -->
+
+<section class="container hidden" id="final">
+
+    <div class="card message">
+
+        <div class="heart">🌹</div>
+
+        <h1>To My Forever Sanu</h1>
+
+        <p>
+            तिमी मेरो जीवनको एउटा सुन्दर
+            संयोग मात्र होइनौ,
+            तिमी मेरो हरेक दिनको मुस्कान हौ।
+        </p>
+
+        <p>
+            I don't know what the future holds,
+            but I wish to celebrate countless
+            birthdays with you.
+        </p>
+
+        <p>
+            May your smile always shine brighter
+            than all the stars in this sky.
+        </p>
+
+        <p>
+            No matter how far life takes us,
+            you will always have a special
+            place in my heart.
+        </p>
+
+        <h2 style="color:#ffb6d2">
+            I LOVE YOU, SANU! ❤️
+        </h2>
+
+        <footer>
+            Made with endless love by your engineer. 💍
+        </footer>
+
+    </div>
+
+</section>
+
+<script>
+
+function openSurprise() {
+
+    document.getElementById("welcome")
+        .classList.add("hidden");
+
+    document.getElementById("birthday")
+        .classList.remove("hidden");
+
+    createMagic();
+}
+
+function showNext() {
+
+    document.getElementById("birthday")
+        .classList.add("hidden");
+
+    document.getElementById("final")
+        .classList.remove("hidden");
+
+    createMagic();
+}
+
+function createMagic() {
+
+    const symbols = ["❤️", "🌹", "💗", "✨", "🌸"];
+
+    for (let i = 0; i < 40; i++) {
+
+        let item = document.createElement("div");
+
+        item.className = "floating";
+
+        item.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (4 + Math.random() * 5) + "s";
+
+        item.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        item.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 10000);
+    }
+}
+
+</script>
+
+</body>
+</html>
